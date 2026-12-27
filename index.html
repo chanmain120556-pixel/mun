@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>기출 문장</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="기출 문장">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0f);--ink:light-dark(#151516,#f2f2f3);--soft:light-dark(#737378,#87878c);--line:light-dark(#e6e6e8,#242426);--fill:light-dark(#f3f3f4,#1b1b1d);--bad:light-dark(#b5322b,#f0837a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+#probe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.35}.big:disabled{opacity:1;background:var(--fill);color:var(--soft)}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+h1{font-size:26px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:44px;display:grid;place-items:center;flex:none}.icon:first-child{margin-left:-10px}.icon:last-child{margin-right:-10px}
+.view{min-height:100%;max-width:560px;margin:auto;border-bottom:var(--cut,0px) solid transparent;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 24px 0}
+.big{width:100%;min-height:58px;border-radius:29px;font-weight:600;font-size:16px;background:var(--ink);color:var(--bg)}
+.link{font-weight:600;text-align:left}.soft{color:var(--soft)}
+.save{font-size:13px;line-height:20px;min-height:20px;text-align:center;visibility:hidden}.save.warn{visibility:visible;color:var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stick{position:sticky;bottom:var(--cut,0px);background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:auto;display:grid;gap:6px}
+
+#sum{font-size:13px;margin-top:2px}#tolist{font-size:14px;font-weight:500}
+.rows{margin-top:20px}
+.rows button{width:100%;min-height:50px;display:flex;align-items:center;gap:8px;text-align:left;font-weight:500}
+.rows small{margin-left:auto;font-size:14px;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+#home .stick{margin-top:0}
+.pick{margin-top:auto;padding:28px 0 16px}
+.opts{display:flex;flex-wrap:wrap;margin-left:-9px}
+.opts button{min-height:48px;padding:0 9px;color:var(--soft);transition:color .15s}
+.opts [aria-pressed=true]{color:var(--ink);font-weight:600}
+.opts span{display:inline-grid}.opts span::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:600}
+@media(max-width:374px){.view{padding-inline:18px}.opts button{padding:0 6px;font-size:15px}.opts{margin-left:-6px}}
+
+#study{height:100%;user-select:none;-webkit-user-select:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.bar span{font-size:15px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+#card{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-rows:minmax(min-content,44%) auto;text-align:center;padding:16px 0}
+#ask1{align-self:end;padding-bottom:40px}
+#kw{font-size:30px;line-height:1.35;font-weight:600;letter-spacing:-.02em}#kw.long{font-size:21px;line-height:1.55}
+#qq{font-size:16px;margin-top:14px;color:var(--soft)}
+#ans{align-self:start}
+#aa{font-size:26px;line-height:1.35;font-weight:600;letter-spacing:-.02em}#aa.long{font-size:21px;line-height:1.55}#nn{margin-top:12px;font-size:15px;color:var(--soft)}
+@keyframes in{from{opacity:0}}
+.acts{margin-top:12px;display:grid;flex:none;min-height:58px}
+.acts button{min-height:58px;border-radius:29px;font-size:16px;font-weight:600}
+.acts button,.big{transition:transform .12s,opacity .12s}.acts button:active,.big:active{transform:scale(.98);opacity:.85}
+#next{display:grid;place-items:center;color:var(--soft)}#next svg{transition:color .15s,transform .2s ease-out}#next.go svg{color:var(--ink)}
+.bar{position:relative;z-index:1}.bar::before{content:"";position:absolute;inset:-80px -24px 0;background:var(--bg);z-index:-1}
+#tm{position:absolute;left:50%;bottom:4px;width:32px;height:2px;margin-left:-16px;border-radius:1px;background:var(--soft);opacity:.55;transform:scaleX(var(--left,1))}
+#study{position:relative;overflow:hidden}#stage{touch-action:manipulation}#stage,.ghost{flex:1;min-height:0;display:flex;flex-direction:column}
+.ghost{position:absolute;pointer-events:none}.ghost,.ghost *{animation:none!important}
+#study .save{margin-top:6px}
+
+.page{gap:14px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0}
+li span{color:var(--soft)}li strong{font-weight:600;color:var(--ink);margin-right:4px}li b{grid-column:1/-1;font-weight:500}li em{font-style:normal;font-weight:500;color:var(--bad);white-space:nowrap}
+li small{font-size:14px;color:var(--soft);grid-column:1/-1}li button{align-self:start;min-height:44px;margin:-10px 0;color:var(--soft)}
+.warn{color:var(--bad)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(340px,calc(100vw - 40px));background:var(--bg);color:var(--ink)}
+dialog h2{font-size:18px;font-weight:600;color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:4px 0 18px;color:var(--soft)}dialog .link{width:100%;text-align:center}
+#load{padding:40vh 20px 0;text-align:center}
+
+:root{--calm:cubic-bezier(.2,.8,.25,1);--lift:cubic-bezier(.25,1.35,.4,1)}
+@keyframes soft{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes dim{from{color:var(--ink)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.view:not(#study){overflow:clip}
+.view:not(#study)>:not(.stick),.stick>*{animation:soft .38s var(--calm) backwards}
+.view:not(#study)>:nth-child(n+3){animation-delay:.05s}.view:not(#study)>:nth-child(n+4){animation-delay:.1s}.stick>*{animation-delay:.14s}
+.big,.icon,.rows button,.link,.opts button{transition:transform .3s var(--lift),opacity .12s,color .15s}.big:active{transform:scale(.96)}.icon:active{transform:scale(.88)}.opts button:active{transform:scale(.94)}
+#stage:not(.open) #kw{animation:soft .36s var(--calm) backwards}#stage:not(.open) #qq{animation:soft .36s var(--calm) .08s backwards}
+#kw.open{animation:dim .3s ease-out}
+#aa{animation:grow .4s var(--lift) backwards}#nn{animation:soft .34s var(--calm) .09s backwards}#no2{animation:soft .34s var(--calm) .14s backwards}#next svg{animation:soft .34s var(--calm) .24s backwards}
+#next.go svg{transform:translateY(-5px)}
+.pop{position:fixed;z-index:9;width:80px;height:80px;margin:-40px;border-radius:50%;display:grid;place-items:center;pointer-events:none;background:var(--ink);color:var(--bg);animation:pop .7s ease-out both}
+.pop::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ink);animation:ring .55s ease-out .08s both}
+.pop svg{width:42px;height:42px;stroke-width:2}.pop path,#medal path{stroke-dasharray:1;animation:draw .24s ease-out .08s backwards}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}24%{opacity:1;transform:scale(1.07)}38%,68%{opacity:1;transform:none}100%{opacity:0;transform:scale(.92)}}
+@keyframes ring{from{opacity:.5;transform:none}to{opacity:0;transform:scale(1.7)}}
+#medal{width:60px;height:60px;border-radius:50%;margin-top:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}#medal svg{width:32px;height:32px;stroke-width:1.8}
+#done>#medal{animation:grow .45s var(--lift) backwards}#medal path{animation-delay:.25s;animation-duration:.32s}
+dialog[open]{animation:grow .3s var(--calm)}dialog[open]::backdrop{animation:in .2s}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}.pop::after{display:none}}
+#kw{font-size:22px;line-height:1.6;text-wrap:balance}#kw b{font-weight:inherit}
+#kw.open{color:var(--soft)}#kw.open b{color:var(--ink)}
+#aa{text-wrap:balance}#aa.long{font-size:23px;line-height:1.45}
+#no2{margin-top:4px;font-size:14px;color:var(--soft)}
+li span{color:var(--soft)}li b{font-weight:600}
+html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{display:none}
+#lock{max-width:280px;margin:auto;padding:32vh 0 0;display:grid;gap:14px;text-align:center}#lock input{width:100%;height:52px;border:0;border-radius:14px;background:var(--fill);text-align:center;font-size:20px;letter-spacing:.08em;outline-offset:2px}
+.keep{display:flex;justify-content:space-between;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}.keep button{font-size:14px;font-weight:500;color:var(--soft)}#kmsg{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div id="probe"></div>
+<div id="load"><p id="loadmsg">문장을 불러오는 중</p><button id="retry" class="link" hidden>다시 불러오기</button></div>
+
+<form id="lock" hidden><p id="lockmsg">받은 숫자 12자리를 넣어 주세요</p><input id="code" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="숫자 12자리"><button class="big">열기</button></form>
+
+<main id="home" class="view" hidden>
+  <div class="row"><h1>기출 문장</h1><button id="tolist" class="link soft">틀린 기록</button></div>
+  <p id="sum" class="soft"></p>
+  <div id="quick" class="rows" hidden><button id="resume" hidden>이어서 하기<small id="resumeinfo"></small></button><button id="weak" hidden>자주 틀리는 문장<small id="weakinfo"></small></button></div>
+  <div class="pick">
+    <section><div class="opts" id="g1" role="group" aria-label="단계"></div></section>
+    <section><div class="opts" id="g2" role="group" aria-label="시대"></div></section>
+    <section><div class="opts" id="g3" role="group" aria-label="문장"></div></section>
+  </div>
+  <div class="stick"><button id="start" class="big"></button><p class="save"></p></div>
+</main>
+
+<main id="study" class="view" hidden>
+  <div class="bar"><button id="quit" class="icon" aria-label="나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span id="count"></span><i id="tm" hidden></i><button id="undo" class="icon" aria-label="되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
+  <div id="stage"><div id="card">
+    <div id="ask1"><div id="kw"></div><div id="qq"></div></div><div id="ans" hidden><div id="aa"></div><div id="nn"></div><div id="no2"></div></div>
+  </div>
+  <div class="acts"><div id="next" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></div></div></div>
+  <p class="save"></p>
+</main>
+
+<main id="done" class="view page" hidden>
+  <div id="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.5 4.2 4.2L18 8.5"/></svg></div><h1>다 풀었어요</h1><p id="doneinfo"></p><ul id="donelist"></ul>
+  <div class="stick"><button id="again" class="big"></button><button id="dhome" class="link" style="text-align:center">처음 화면</button></div>
+</main>
+
+<main id="weakpick" class="view page" hidden>
+  <button id="wback" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>자주 틀리는 문장</h1><div id="wlist" class="rows"></div>
+</main>
+
+<main id="list" class="view page" hidden>
+  <button id="lback" class="icon" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>틀린 기록</h1><p id="linfo" class="soft"></p><ul id="llist"></ul>
+  <p id="kmsg" role="status" hidden></p><div class="keep"><button id="kout">기록 보관하기</button><button id="kin">보관한 기록 불러오기</button><input id="kfile" type="file" hidden></div>
+</main>
+
+<dialog id="ask"><h2 id="askh"></h2><p id="askmsg"></p><button id="yes" class="big"></button><button id="no" class="link">취소</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='hs1';
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const okE=e=>Array.isArray(e)&&e.length===6&&e.every(Number.isFinite);
+
+const A1=[1,2,3].map(i=>[i,i+'단계']),A2=['선사·고대·고려','조선','근대·일제','현대'].map((n,i)=>[i,n]);
+let full=[],cards=[],map=new Map();
+let D={st:{},ses:null,wk:{},seen:{},miss:{},isNew:false,sesT:0},used={},bad={},rec={},localOk=true;
+const picks={g1:[1],g2:[0]};
+
+const NEAR=12,FAR=40,DAYS=3;
+const dayOf=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4-4*36e5)/864e5);
+const weak=e=>!!e&&e[0]>1&&e[4]<DAYS;
+const okToday=e=>e[2]>0&&e[5]===dayOf(Date.now());
+const okM=m=>Number.isInteger(m)&&m>0&&m<2**31;
+const sents=c=>c[9].map((_,i)=>i);
+const unseen=c=>sents(c).filter(i=>!((D.seen[c[0]]||0)>>i&1));
+const partOf=c=>String(c[2]);
+const parts=()=>A2.map(([v,n])=>[String(v),n]);
+function weakCards(part){const st=D.st;return cards.filter(c=>weak(st[c[0]])&&(part==null||partOf(c)===part)).sort((x,y)=>{const a=st[x[0]],b=st[y[0]];return okToday(a)-okToday(b)||a[4]-b[4]||b[0]-a[0]||a[2]-b[2]})}
+
+const left=s=>s.list.length-s.pos;
+const prog=s=>`${s.total-left(s)}/${s.total}`;
+const okS=s=>isObj(s)&&Array.isArray(s.list)&&Number.isInteger(s.pos)&&s.pos>=0&&s.pos<s.list.length&&Number.isInteger(s.total)&&isObj(s.wrongs)&&s.list.every(i=>map.has(i));
+function loadLocal(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    for(const k in d.st||{})if(okE(d.st[k]))D.st[k]=d.st[k];
+    D.ses=isObj(d.ses)?d.ses:null;D.wk=isObj(d.wk)?d.wk:{};D.isNew=d.isNew===true;D.sesT=d.sesT||0;
+    for(const k in d.seen||{})if(okM(d.seen[k]))D.seen[k]=d.seen[k];
+    if(isObj(d.used))used=d.used;if(isObj(d.bad))bad=d.bad;if(isObj(d.rec))rec=d.rec;
+    if(isObj(d.miss))D.miss=d.miss;else for(const k in bad)if(map.has(k)&&map.get(k)[9][bad[k]])D.miss[k]=1<<bad[k];
+  }catch(e){localOk=false}
+  fillSeen();
+}
+function fillSeen(){
+  const now=new Set([D.ses,...Object.values(D.wk)].filter(s=>isObj(s)&&Array.isArray(s.at)).map(s=>s.at.join()));
+  for(const c of full){
+    const id=c[0],e=D.st[id];if(D.seen[id]||!e||!(e[0]+e[1]))continue;
+    const old=sents(c).filter(i=>!c[9][i][1]),base=old.length?old:sents(c),u=Array.isArray(used[id])?used[id]:[];
+    const l=e[0]+e[1]>=base.length?[...base,...u]:u.filter(i=>!now.has(id+','+i)),m=l.reduce((m,i)=>i>=0&&i<c[9].length?m|1<<i:m,0);
+    if(m)D.seen[id]=m;
+  }
+}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({...D,used,bad,rec}));localOk=true}catch(e){localOk=false}}
+function save(){saveLocal();queue(1200);status()}
+
+const cloud={state:'wait',col:null,st:{},seen:{},sesT:0,ready:false,busy:false,timer:0,fail:false};
+const shardOf=c=>''+c[10]+c[2];
+function queue(ms){if(!cloud.timer&&cloud.ready)cloud.timer=setTimeout(()=>{cloud.timer=0;flush()},ms)}
+function todo(){
+  const sh=new Set(),sn=new Set();
+  for(const c of full){const l=D.st[c[0]],k=cloud.st[c[0]];if(l&&(!k||l[3]>k[3]))sh.add(shardOf(c));if((D.seen[c[0]]||0)&~(cloud.seen[c[0]]||0))sn.add(shardOf(c))}
+  const out=[...[...sn].map(s=>['seen',s]),...[...sh].map(s=>['st',s])];if(D.sesT>cloud.sesT)out.push(['ses']);return out;
+}
+async function flush(){
+  if(!cloud.ready||cloud.busy)return;
+  cloud.busy=true;
+  try{
+    for(const [k,s] of todo()){
+      if(k==='st'){
+        const e={};for(const c of full)if(shardOf(c)===s&&D.st[c[0]])e[c[0]]=D.st[c[0]];
+        await cloud.col.doc('st.'+s).set({e});Object.assign(cloud.st,e);
+      }else if(k==='seen'){
+        const m={};for(const c of full)if(shardOf(c)===s&&D.seen[c[0]])m[c[0]]=D.seen[c[0]];
+        await cloud.col.doc('seen.'+s).set({m});Object.assign(cloud.seen,m);
+      }else{const t=D.sesT;await cloud.col.doc('ses').set({t,json:JSON.stringify(D.ses),wk:JSON.stringify(D.wk),miss:JSON.stringify(D.miss)});cloud.sesT=Math.max(cloud.sesT,t)}
+    }
+    cloud.fail=false;
+  }catch(e){
+    cloud.fail=true;
+    if(e&&['revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cloud.ready=false;cloud.state='off'}
+  }
+  cloud.busy=false;
+  if(cloud.ready&&todo().length)queue(cloud.fail?6000:600);
+  status();
+}
+const parseJ=t=>{try{return JSON.parse(t)}catch(e){return null}};
+function takeCloud(snap){
+  let ch=false;
+  for(const d of snap.docs){
+    const v=d.data()||{};
+    if(d.id==='ses'){
+      const t=v.t||0;cloud.sesT=Math.max(cloud.sesT,t);
+      if(t>D.sesT&&view!=='study'){const a=parseJ(v.json),w=parseJ(v.wk);D.ses=isObj(a)?a:null;D.wk=isObj(w)?w:{};const m=parseJ(v.miss);if(isObj(m))D.miss=m;D.sesT=t;ch=true}
+    }else if(d.id.startsWith('st.')&&isObj(v.e)){
+      for(const k in v.e){const e=v.e[k];if(!okE(e))continue;
+        if(!cloud.st[k]||e[3]>cloud.st[k][3])cloud.st[k]=e;
+        if(!D.st[k]||e[3]>D.st[k][3]){D.st[k]=[...e];ch=true}}
+    }else if(d.id.startsWith('seen.')&&isObj(v.m)){
+      for(const k in v.m){const m=v.m[k];if(!okM(m)||!map.has(k))continue;
+        cloud.seen[k]=m;if(m&~(D.seen[k]||0)){D.seen[k]=(D.seen[k]||0)|m;ch=true}}
+    }
+  }
+  if(ch){fillSeen();saveLocal();if(view==='home')drawHome();else if(view==='list')drawList();else if(view==='weakpick')drawWeak()}
+  if(!snap.metadata.fromCache&&cloud.state!=='on'){cloud.state='on';cloud.ready=true;queue(50)}
+  status();
+}
+async function connect(){
+  if(!window.claude||!window.claude.use){cloud.state='off';return status()}
+  setTimeout(()=>{if(cloud.state==='wait'){cloud.state='slow';status()}},10000);
+  try{
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    const id=user&&await user.id();
+    if(!db||!id){cloud.state='off';return status()}
+    cloud.col=db.collection('data/users/'+id);
+    cloud.col.onSnapshot(takeCloud,()=>{cloud.ready=false;cloud.state='off';status()});
+  }catch(e){cloud.state='off';status()}
+}
+function status(){
+  let t='',w=cloud.fail||cloud.state==='off'||cloud.state==='slow';
+  if(cloud.state==='on')t=cloud.fail?'이 기기에 저장됨. 연결되면 계정에도 올려요':todo().length?'저장하는 중':'계정에 저장됨';
+  else if(cloud.state==='wait')t='저장된 기록 확인하는 중';
+  else{t='이 기기에 저장됨';w=false}
+  if(!localOk&&cloud.state!=='on'&&cloud.state!=='wait'){t='기록이 저장되지 않고 있어요';w=true}
+  for(const p of document.querySelectorAll('.save')){p.textContent=t;p.classList.toggle('warn',w)}
+}
+
+function mix(ids,before=[]){
+  const a=[...ids],ans=i=>map.get(i)[5];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const out=[],keys=before.slice(-4).map(ans);
+  while(a.length){
+    const near=new Set(keys.slice(-4));
+    let i=a.findIndex(x=>!near.has(ans(x)));if(i<0)i=0;
+    const x=a.splice(i,1)[0];out.push(x);keys.push(ans(x));
+  }
+  return out;
+}
+function chunks(ids){const l=[];for(let i=0;i<ids.length;i+=20)l.push(...mix(ids.slice(i,i+20),l));return l}
+function order(cs){
+  const st=D.st,g=c=>{const e=st[c[0]];return!e||!(e[0]+e[1])?1:e[2]===0||weak(e)?0:2};
+  return cs.map(c=>[c,g(c),Math.random()]).sort((x,y)=>x[1]-y[1]||(x[1]===1?y[0][3]-x[0][3]:st[x[0][0]][3]-st[y[0][0]][3])||x[2]-y[2]).map(x=>x[0][0]);
+}
+
+let view='';
+let raf=0,lead=0;
+function halt(){cancelAnimationFrame(raf);raf=0;$('tm').hidden=true}
+function run(ms,f){
+  halt();const b=$('tm');b.hidden=false;let el=-lead,t=performance.now();lead=0;
+  const step=()=>{const n=performance.now();el+=Math.min(Math.max(n-t,0),250);t=n;
+    if(el>=ms){halt();return f()}
+    b.style.setProperty('--left',Math.min(1,1-el/ms).toFixed(4));raf=requestAnimationFrame(step)};
+  step();
+}
+const LIMIT=1e4;
+const SLIDE=380;let slidAt=-1e4;
+function slide(f,from=0,up=true){
+  const s=$('stage'),h=s.offsetHeight,g=s.cloneNode(true),top=$('card').scrollTop;
+  for(const x of document.querySelectorAll('.ghost'))x.remove();
+  s.style.transform='';
+  if(!s.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
+  lead=SLIDE;f();lead=0;if(view!=='study')return;
+  g.className='ghost';g.inert=true;g.style.cssText=`left:${s.offsetLeft}px;top:${s.offsetTop}px;width:${s.offsetWidth}px;height:${h}px`;s.after(g);g.querySelector('#card').scrollTop=top;
+  const o={duration:SLIDE,easing:'cubic-bezier(.22,.9,.28,1)'},y=n=>({transform:`translateY(${n}px)`}),k=up?1:-1;
+  s.animate([y(k*h+from),y(0)],o);const a=g.animate([y(from),y(-k*h)],{...o,fill:'forwards'});a.onfinish=a.oncancel=()=>g.remove();
+}
+function show(v){view=v;if(v!=='study')halt();for(const i of ['load','home','study','done','list','weakpick'])$(i).hidden=i!==v;look();scrollTo(0,0);status()}
+const home=()=>{drawHome();show('home')};
+let askYes=()=>{};
+function confirmBox(h,p,y,f){$('askh').textContent=h;$('askmsg').textContent=p;$('yes').textContent=y;askYes=f;$('ask').showModal()}
+
+const pool=()=>cards.filter(c=>picks.g1.includes(c[1])&&picks.g2.includes(c[2])&&(!D.isNew||unseen(c).length));
+function opt(box,items,on,act){
+  box.replaceChildren(...items.map(([v,label])=>{const b=document.createElement('button'),s=document.createElement('span');
+    s.textContent=s.dataset.t=label;b.append(s);b.setAttribute('aria-pressed',on(v));
+    b.onclick=()=>{const i=[...box.children].indexOf(b);act(v);drawHome();box.children[i].focus({preventScroll:true})};return b}));
+}
+const toggle=row=>v=>{const a=picks[row];picks[row]=!a.includes(v)?[...a,v]:a.length>1?a.filter(x=>x!==v):a};
+function drawHome(){
+  const st=D.st,sum=f=>cards.reduce((n,c)=>n+f(c),0),n=sum(c=>st[c[0]]&&st[c[0]][0]+st[c[0]][1]>0?1:0),all=sum(c=>c[9].length);
+  $('sum').textContent=D.isNew?`${all.toLocaleString()}문장 중 ${(all-sum(c=>unseen(c).length)).toLocaleString()}문장 봤어요`:`${cards.length.toLocaleString()}문제 중 ${n.toLocaleString()}문제 봤어요`;
+  const s=okS(D.ses)?D.ses:null;$('resume').hidden=!s;if(s)$('resumeinfo').textContent=prog(s);
+  const w=weakCards().length,on=parts().some(([k])=>okS(D.wk[k]));$('weak').hidden=!w&&!on;$('weakinfo').textContent=w+'문제';$('quick').hidden=!s&&!w&&!on;
+  opt($('g1'),A1,v=>picks.g1.includes(v),toggle('g1'));
+  opt($('g2'),A2,v=>picks.g2.includes(v),toggle('g2'));
+  opt($('g3'),[[false,'모든 문장'],[true,'안 본 문장']],v=>v===D.isNew,v=>{D.isNew=v;saveLocal()});
+  const p=pool().length;$('start').disabled=!p;$('start').textContent=(p?`${p.toLocaleString()}문제 시작`:'여기는 다 봤어요');
+}
+
+let hist=[],open=false,openAt=0,last=null;
+const bump=()=>{D.sesT=Math.max(Date.now(),D.sesT+1)};
+let slot=null;
+const game=()=>slot===null?D.ses:D.wk[slot];
+function setGame(s){if(slot===null)D.ses=s;else if(s)D.wk[slot]=s;else delete D.wk[slot]}
+function drawWeak(){
+  $('wlist').replaceChildren(...parts().map(([k,n])=>{const g=D.wk[k],on=okS(g),c=weakCards(k).length,b=document.createElement('button'),s=document.createElement('small');
+    b.textContent=n;s.textContent=on?'이어서 하기 '+prog(g):c+'문제';b.append(s);b.disabled=!on&&!c;b.onclick=()=>playWeak(k);return b}));
+}
+function playWeak(k){if(okS(D.wk[k]))return resume(k);const w=weakCards(k).map(c=>c[0]);if(w.length)begin(away(chunks(w)),k)}
+function begin(list,to){slot=to;pend=0;setGame({list,pos:0,total:list.length,wrongs:{},at:null});bump();hist=[];open=false;show('study');drawCard();save()}
+function resume(to){slot=to;pend=0;if(!okS(game()))return home();hist=[];open=false;show('study');drawCard()}
+
+function choose(c){
+  const id=c[0],all=sents(c),u=Array.isArray(used[id])?used[id]:[],seq=Array.isArray(rec[id])?rec[id]:u;
+  const nw=unseen(c),ms=all.filter(i=>(D.miss[id]||0)>>i&1&&!seq.slice(-2).includes(i)).sort((x,y)=>seq.indexOf(x)-seq.indexOf(y)).slice(0,1);
+  let a=slot!==null&&ms.length||!nw.length?ms:nw;if(!a.length)a=all.filter(i=>!u.includes(i));
+  if(!a.length){const p=seq.slice(all.length>2?-2:-1);a=all.length>1?all.filter(i=>!p.includes(i)):all;used[id]=p}
+  const k=a[Math.floor(Math.random()*a.length)];used[id]=[...(used[id]||[]).filter(i=>i!==k),k];rec[id]=[...seq.filter(i=>i!==k),k];return k;
+}
+const own=(c,s)=>s[4]||[c[4],c[5],c[6],c[8]];
+const askOf=(c,s)=>s[2]?'언제?':own(c,s)[0];
+const ansOf=(c,s)=>s[2]?c[7]:own(c,s)[1];
+const fresh=(x,t)=>x.split(/[\s·,()/.]+/).filter(Boolean).every(k=>t.replace(/\s/g,'').includes(k))?'':x;
+function drawCard(){
+  const ses=game(),c=map.get(ses.list[ses.pos]);
+  if(!Array.isArray(ses.at)||ses.at[0]!==c[0]||!sents(c).includes(ses.at[1])){ses.at=[c[0],choose(c)];saveLocal()}
+  const s=c[9][ses.at[1]],t=s[0];
+  $('count').textContent=prog(ses).replace('/',' / ');
+  const out=[];let p=0;for(const [a,b] of s[3]){out.push(t.slice(p,a));const m=document.createElement('b');m.textContent=t.slice(a,b);out.push(m);p=b}out.push(t.slice(p));
+  $('kw').replaceChildren(...out);$('kw').className=open?'open':'';
+  $('qq').textContent=askOf(c,s);
+  $('aa').textContent=ansOf(c,s);$('aa').className=$('aa').textContent.length>13?'long':'';
+  $('nn').textContent=s[2]?'':fresh(own(c,s)[2],t);$('no2').textContent=fresh(own(c,s)[3],t);
+  $('ans').hidden=$('next').hidden=!open;$('stage').className=open?'open':'';
+  $('undo').disabled=!hist.length;$('card').scrollTop=0;
+  if(!open)run(LIMIT,timeUp);else halt();
+}
+const see=()=>{const [id,k]=game().at;D.seen[id]=(D.seen[id]||0)|1<<k};
+function flip(){if(open||performance.now()-slidAt<350)return;open=true;openAt=performance.now();tapAt=null;see();drawCard();save()}
+function timeUp(){if(view==='study'&&!open){slidAt=-1e4;flip()}}
+const early=n=>performance.now()-openAt<n;
+let tapAt=null,pend=0,touched=-1e4;
+function tap(x,y){
+  if(view!=='study'||pend)return;if(!open)return flip();if(early(350))return;
+  const n=performance.now();
+  if(tapAt&&n-tapAt.n<420&&Math.hypot(x-tapAt.x,y-tapAt.y)<110){tapAt=null;mark(x,y);pend=setTimeout(good,400)}else tapAt={n,x,y};
+}
+function good(){if(!pend)return;clearTimeout(pend);pend=0;slidAt=performance.now();answer(true)}
+function mark(x,y){
+  const p=document.createElement('div');p.className='pop';p.style.cssText=`left:${x}px;top:${y}px`;
+  p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.5 4.2 4.2L18 8.5"/></svg>';
+  document.body.append(p);setTimeout(()=>p.remove(),720);
+}
+function next(from=0){answer(false,from)}
+let sw=null,raised=0;const BAR=0,barMay=()=>!hid&&self!==top&&raised<BAR&&innerHeight<screen.height&&innerHeight>screen.height-53;
+addEventListener('touchstart',e=>{
+  const c=$('card'),t=e.touches[0];
+  sw=e.touches.length>1?null:{x:t.clientX,y:t.clientY,py:t.clientY,d:0,v:0,t:e.timeStamp,t0:e.timeStamp,x1:t.clientX,on:!!t.target.closest?.('#stage'),go:view==='study'&&open&&!pend&&!barMay()&&c.scrollTop+c.clientHeight>=c.scrollHeight-1};
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!sw||e.touches.length>1)return;
+  const t=e.touches[0],dy=t.clientY-sw.py,dt=Math.max(1,e.timeStamp-sw.t);sw.py=t.clientY;sw.t=e.timeStamp;sw.v=.6*(dy/dt)+.4*sw.v;
+  const d=t.clientY-sw.y;if(sw.go&&sw.d===0&&Math.abs(t.clientX-sw.x)>Math.abs(d))sw.go=false;
+  sw.x1=t.clientX;sw.far||=Math.hypot(sw.x1-sw.x,d)>16;sw.d=d;const hold=sw.go&&d<0&&raised>=BAR;
+  if(hold&&e.cancelable)e.preventDefault();else raised=Math.max(0,Math.min(BAR,raised-dy));
+  if(sw.go)$('stage').style.transform=d<0?`translateY(${d}px)`:'';
+  if(sw.go)$('next').classList.toggle('go',d<-48);
+},{passive:false});
+function drop(e){
+  const w=sw;sw=null;if(!w)return;$('next').classList.remove('go');
+  if(w.on&&!w.far&&e.type==='touchend'&&e.timeStamp-w.t0<350){touched=performance.now();drop0();return tap(w.x,w.y)}
+  if(!w.go){if(w.d<-40&&barMay())raised=BAR;return}
+  if(open&&(w.d<-48||(w.d<-24&&w.v<-.3&&!(tapAt&&performance.now()-tapAt.n<420))||(e.type==='touchcancel'&&w.d<-8))){slidAt=performance.now();return next(Math.min(0,w.d))}
+  drop0();
+}
+function drop0(){const s=$('stage'),from=s.style.transform;s.style.transform='';if(from&&s.animate)s.animate([{transform:from},{transform:'none'}],{duration:220,easing:'ease-out'})}
+addEventListener('touchend',drop);addEventListener('touchcancel',drop);
+for(const e of ['resize','pageshow'])addEventListener(e,()=>{raised=0});
+function later(ses,id){
+  const n=left(ses),a=map.get(id)[5],all=[];
+  for(let g=NEAR;g<=Math.min(FAR,n);g++)all.push(g);
+  if(!all.length)return;
+  const ok=all.filter(g=>!ses.list.slice(ses.pos+g-3,ses.pos+g+3).some(i=>map.get(i)[5]===a)),p=ok.length?ok:all;
+  ses.list.splice(ses.pos+p[Math.floor(Math.random()*p.length)],0,id);
+}
+function away(l){
+  const now=Date.now(),hot=l.filter(i=>{const e=D.st[i];return e&&e[2]===0&&now-e[3]<6e5}),s={list:l.filter(i=>!hot.includes(i)),pos:0};
+  for(const i of hot){const n=s.list.length;later(s,i);if(s.list.length===n)s.list.push(i)}
+  return s.list;
+}
+function answer(ok,from=0){
+  if(!open||early(250))return drop0();
+  slide(()=>{record(ok);if(game())drawCard();else drawDone()},from);save();
+}
+function record(ok){
+  const ses=game(),id=ses.list[ses.pos],old=D.st[id]||[0,0,0,0,0,-1];
+  const k=ses.at[1],m=D.miss[id]||0;hist.push({id,old,m,ses:{...ses,list:[...ses.list],wrongs:{...ses.wrongs}}});if(hist.length>30)hist.shift();
+  const today=dayOf(Date.now());let n=old[4],d=old[5];
+  if(!ok){n=0;d=today}else if(d<today){n++;d=today}
+  D.st[id]=[old[0]+!ok,old[1]+ok,ok?old[2]+1:0,Math.max(Date.now(),old[3]+1),n,d];
+  const w=ok?m&~(1<<k):m|1<<k;if(w)D.miss[id]=w;else delete D.miss[id];
+  ses.pos++;open=false;
+  if(!ok){bad[id]=k;ses.wrongs[id]=(ses.wrongs[id]||0)+1;later(ses,id)}
+  ses.at=null;
+  if(ses.pos>=ses.list.length){last=ses;setGame(null)}
+  bump();
+}
+function undo(){
+  if(pend){clearTimeout(pend);pend=0;return}
+  const h=hist.pop();if(!h)return;slide(()=>back(h),0,false);
+}
+function back(h){
+  const o=h.old;
+  D.st[h.id]=[o[0],o[1],o[2],Math.max(Date.now(),D.st[h.id][3]+1),o[4],o[5]];
+  if(h.m)D.miss[h.id]=h.m;else delete D.miss[h.id];
+  setGame(h.ses);open=true;tapAt=null;openAt=performance.now();bump();drawCard();save();
+}
+function li(c,right,extra){
+  const l=document.createElement('li'),x=document.createElement('span'),b=document.createElement('b'),k=bad[c[0]],s=c[9][sents(c).includes(k)?k:sents(c)[0]];
+  x.textContent=s[0];b.textContent=ansOf(c,s);const e=document.createElement('em');e.textContent=right+'번';l.append(x,e,b);
+  if(extra){const m=document.createElement('small');m.textContent=extra;l.append(m)}return l;
+}
+function drawDone(){
+  const w=Object.entries(last.wrongs).sort((a,b)=>b[1]-a[1]);
+  $('doneinfo').textContent=w.length?`${last.total}문제 중 ${last.total-w.length}문제는 한 번에 맞혔고, ${w.length}문제는 틀렸어요.`:`${last.total}문제를 모두 한 번에 맞혔어요.`;
+  $('donelist').replaceChildren(...w.map(([i,n])=>li(map.get(i),n)));
+  $('again').hidden=!w.length;$('again').textContent=`틀렸던 ${w.length}문제만 다시`;
+  show('done');
+}
+function drawList(){
+  const st=D.st,by=(a,b)=>st[b[0]][0]-st[a[0]][0],d=cards,wk=d.filter(c=>weak(st[c[0]])).sort(by),in3=new Set(wk),w=[...wk,...d.filter(c=>st[c[0]]&&st[c[0]][0]>0&&!in3.has(c)).sort(by)];
+  $('linfo').textContent=w.length?`2번 이상 틀린 문제는 서로 다른 ${DAYS}일에 맞히면 '외움'이 돼요. 다시 틀리면 돌아와요.`+(w.length>200?' 위에서 200문제만 보여요.':''):'아직 틀린 문제가 없어요. 틀리면 여기에 쌓여요.';
+  $('llist').replaceChildren(...w.slice(0,200).map(c=>{const e=st[c[0]];return li(c,e[0],in3.has(c)?`${DAYS}일 중 ${e[4]}일 맞힘`:e[0]>1?'외움':'')}));
+}
+
+const startNew=()=>{const p=pool();if(p.length)begin(away(chunks(order(p))),null)};
+$('start').onclick=()=>{const s=D.ses;if(!okS(s))return startNew();confirmBox('새로 시작할까요?',`하던 것(${prog(s)})은 사라져요. 틀린 횟수는 그대로 남아요.`,'새로 시작',startNew)};
+$('yes').onclick=()=>{$('ask').close();askYes()};$('no').onclick=()=>$('ask').close();
+$('resume').onclick=()=>resume(null);
+$('weak').onclick=()=>{drawWeak();show('weakpick')};
+$('quit').onclick=()=>{if(pend){clearTimeout(pend);pend=0;record(true);save()}
+  if(slot!==null){drawWeak();show('weakpick')}else home()};
+for(const i of ['dhome','lback','wback'])$(i).onclick=home;
+$('tolist').onclick=()=>{kmsg('');drawList();show('list')};
+$('again').onclick=()=>begin(mix(Object.keys(last.wrongs)),slot);
+$('stage').onclick=e=>{if(performance.now()-touched>700)tap(e.clientX,e.clientY)};
+$('undo').onclick=undo;
+addEventListener('keydown',e=>{if(view!=='study')return;
+  if(e.key===' '||e.key==='Enter'){if(!e.target.closest?.('button')){e.preventDefault();flip()}}
+  else if(e.key==='ArrowDown'&&open&&!pend)next();
+  else if(pend);else if(e.key==='ArrowLeft')answer(false);else if(e.key==='ArrowRight')answer(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else queue(50);
+  if(view==='study'&&!open){if(document.hidden)halt();else drawCard()}});
+addEventListener('online',()=>queue(50));
+
+let clip=0,tucks=0,hid=false;
+function fit(seen0,top=0){
+  const cut=Math.round(innerHeight-seen0);
+  clip=cut<8?0:cut;hid=!clip&&top>=4;document.documentElement.classList.toggle('hid',hid);if(clip)tuck();
+  document.documentElement.style.setProperty('--cut',cut<8?'0px':cut+16+'px');
+  seen=[innerWidth,innerHeight,screen.height,Math.round(top),Math.round(seen0),clip,tucks,+(self!==window.top&&(!!navigator.standalone||matchMedia('(display-mode: standalone)').matches))].join();vNote();
+}
+let seen='',noteT=0,vN=0,vOff=null,hist0=[];
+function vNote(){clearTimeout(noteT);noteT=setTimeout(noteView,1500)}
+function place(t){vOff=Math.round(t.screenY-t.clientY);vNote()}
+function noteView(){
+  const v=[seen,view,vOff].join();if(!cloud.ready||vN>=30||(hist0.length&&hist0.at(-1).endsWith('|'+v)))return;
+  vN++;hist0=[...hist0,Date.now()+'|'+v].slice(-20);cloud.col.doc('view').set({v:seen,t:Date.now(),h:hist0}).catch(()=>{});
+}
+function tuck(){
+  if(self===top||!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)||tucks>=3||clip>120||over(page))return;
+  tucks++;$(view||'load').scrollIntoView({block:'end',inline:'nearest'});
+}
+const page=document.scrollingElement,over=e=>e.scrollHeight>e.clientHeight+1;
+let pull=null;
+addEventListener('touchstart',e=>{
+  place(e.touches[0]);let s=e.target;while(s&&s!==document.body&&!(over(s)&&/auto|scroll/.test(getComputedStyle(s).overflowY)))s=s.parentElement;
+  pull=e.touches.length===1?{y:e.touches[0].clientY,s:s&&s!==document.body?s:page}:null;
+},{passive:true});
+addEventListener('touchmove',e=>{
+  place(e.touches[0]);if(!hid||!pull||e.touches.length>1||!e.cancelable)return;
+  const d=e.touches[0].clientY-pull.y,s=pull.s;
+  if(!over(s)||(d>0&&s.scrollTop<=0)||(d<0&&s.scrollTop+s.clientHeight>=s.scrollHeight-1))e.preventDefault();
+},{passive:false});
+function guess(){
+  const home=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  fit(innerHeight-(self!==top&&home&&screen.height>=800&&innerHeight<screen.height&&innerHeight>screen.height-53?62:0));
+}
+let eye=null;
+function look(){
+  if(!window.IntersectionObserver)return guess();
+  if(eye)eye.disconnect();
+  eye=new IntersectionObserver(es=>{const r=es.at(-1).intersectionRect;if(r.height>innerHeight/2)fit(r.bottom,r.top)},{threshold:Array.from({length:901},(_,i)=>i/900)});
+  eye.observe($('probe'));
+}
+look();for(const e of ['resize','load','pageshow'])addEventListener(e,look);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tucks=0;look()}});
+
+async function boot(){
+  $('loadmsg').textContent='문장을 불러오는 중';$('retry').hidden=true;$('load').hidden=false;
+  try{const r=await unlock();if(!r)return;full=r}
+  catch(e){$('loadmsg').textContent='문장을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';$('retry').hidden=false;return}
+  cards=full.filter(c=>c[1]);map=new Map(full.map(c=>[c[0],c]));
+  loadLocal();if(localOk)saveLocal();home();connect();first();
+}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let key=null;
+async function open_(file,code){
+  const r=await fetch(file);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+  if(!key||key.code!==code){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+    key={code,k:await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:300000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])}}
+  let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key.k,b.slice(28))}catch(e){key=null;return null}
+  return JSON.parse(new TextDecoder().decode(t));
+}
+async function unlock(typed){
+  for(const c of [typed,/[#&]k=(\d+)/.exec(location.hash)?.[1],LS.get('hs1.k')])if(c){const a=await open_('cards.enc',c);if(a){LS.set('hs1.k',c);$('lock').hidden=true;return a}}
+  $('load').hidden=true;$('lock').hidden=false;return null;
+}
+$('lock').onsubmit=async e=>{e.preventDefault();const c=$('code').value.replace(/\D/g,'');if(!c)return;
+  try{if(await unlock(c)){$('code').blur();boot()}else $('lockmsg').textContent='숫자가 맞지 않아요. 다시 확인해 주세요.'}catch(e){$('lockmsg').textContent='인터넷 연결을 확인해 주세요.'}};
+const merge=docs=>takeCloud({metadata:{fromCache:true},docs:docs.map(d=>({id:d.id,data:()=>d.data}))});
+async function first(){
+  try{const s=await open_('start.enc',key.code);if(!s||LS.get('hs1.start')===String(s.v))return;
+    if(view==='study')return;merge(s.docs);saveLocal();if(localOk)LS.set('hs1.start',String(s.v))}catch(e){}
+}
+const kmsg=t=>{$('kmsg').textContent=t;$('kmsg').hidden=!t};
+$('kout').onclick=async()=>{
+  const d=new Date(),n=`기출문장_기록_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.txt`;
+  const f=new File([JSON.stringify({app:'hs1',docs:[{id:'st.0',data:{e:D.st}},{id:'seen.0',data:{m:D.seen}},{id:'ses',data:{t:D.sesT,json:JSON.stringify(D.ses),wk:JSON.stringify(D.wk),miss:JSON.stringify(D.miss)}}]})],n,{type:'text/plain'});
+  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});kmsg('보관했어요.')}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);kmsg('파일로 내려받았어요.')}}
+  catch(e){kmsg(e&&e.name==='AbortError'?'':'보관하지 못했어요. 다시 눌러 주세요.')}
+};
+$('kin').onclick=()=>$('kfile').click();
+$('kfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const o=parseJ(await f.text());if(!isObj(o)||o.app!=='hs1'||!Array.isArray(o.docs))return kmsg('이 앱에서 보관한 기록 파일이 아니에요.');
+  merge(o.docs);saveLocal();drawList();kmsg(localOk?'기록을 불러왔어요.':'기록을 저장하지 못했어요.')};
+navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
+boot();
+}
+</script>
+</body>
+</html>
