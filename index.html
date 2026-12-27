@@ -60,9 +60,9 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 .acts button,.big{transition:transform .12s,opacity .12s}.acts button:active,.big:active{transform:scale(.98);opacity:.85}
 #next{display:grid;place-items:center;color:var(--soft)}#next svg{transition:color .15s,transform .2s ease-out}#next.go svg{color:var(--ink)}
 .bar{position:relative;z-index:1}.bar::before{content:"";position:absolute;inset:-80px -24px 0;background:var(--bg);z-index:-1}
-#tm{position:absolute;left:50%;bottom:4px;width:32px;height:2px;margin-left:-16px;border-radius:1px;background:var(--soft);opacity:.55;transform:scaleX(var(--left,1))}
-#study{position:relative;overflow:hidden}#stage{touch-action:manipulation}#stage,.ghost{flex:1;min-height:0;display:flex;flex-direction:column}
-.ghost{position:absolute;pointer-events:none}.ghost,.ghost *{animation:none!important}
+#tm{position:absolute;left:50%;bottom:4px;width:32px;height:2px;margin-left:-16px;border-radius:1px;background:var(--soft);opacity:.55}
+#study{position:relative;overflow:hidden}#stage{touch-action:manipulation;will-change:transform}#stage,.ghost{flex:1;min-height:0;display:flex;flex-direction:column}
+.ghost{position:absolute;pointer-events:none;will-change:transform}.ghost,.ghost *{animation:none!important}
 #study .save{margin-top:6px}
 
 .page{gap:14px}
@@ -75,18 +75,19 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(340px,calc(100vw - 40p
 dialog h2{font-size:18px;font-weight:600;color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:4px 0 18px;color:var(--soft)}dialog .link{width:100%;text-align:center}
 #load{padding:40vh 20px 0;text-align:center}
 
-:root{--calm:cubic-bezier(.2,.8,.25,1);--lift:cubic-bezier(.25,1.35,.4,1)}
-@keyframes soft{from{opacity:0;transform:translateY(14px)}}
-@keyframes grow{from{opacity:0;transform:translateY(10px) scale(.9)}}
+:root{--calm:cubic-bezier(.32,.72,0,1);--lift:cubic-bezier(.3,1.2,.4,1)}
+@keyframes soft{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes grow{from{opacity:0;transform:translate3d(0,10px,0) scale(.92)}}
 @keyframes dim{from{color:var(--ink)}}
 @keyframes draw{from{stroke-dashoffset:1}}
 .view:not(#study){overflow:clip}
-.view:not(#study)>:not(.stick),.stick>*{animation:soft .38s var(--calm) backwards}
+.view:not(#study)>:not(.stick),.stick>*{animation:soft .55s var(--calm) backwards}
 .view:not(#study)>:nth-child(n+3){animation-delay:.05s}.view:not(#study)>:nth-child(n+4){animation-delay:.1s}.stick>*{animation-delay:.14s}
 .big,.icon,.rows button,.link,.opts button{transition:transform .3s var(--lift),opacity .12s,color .15s}.big:active{transform:scale(.96)}.icon:active{transform:scale(.88)}.opts button:active{transform:scale(.94)}
-#stage:not(.open) #kw{animation:soft .36s var(--calm) backwards}#stage:not(.open) #qq{animation:soft .36s var(--calm) .08s backwards}
-#kw.open{animation:dim .3s ease-out}
-#aa{animation:grow .4s var(--lift) backwards}#nn{animation:soft .34s var(--calm) .09s backwards}#no2{animation:soft .34s var(--calm) .14s backwards}#next svg{animation:soft .34s var(--calm) .24s backwards}
+#stage:not(.open) #kw{animation:soft .5s var(--calm) backwards}#stage:not(.open) #qq{animation:soft .5s var(--calm) .08s backwards}
+#kw.open{animation:dim .4s ease-out}
+#aa{animation:grow .5s var(--calm) backwards}#nn{animation:soft .5s var(--calm) .07s backwards}#no2{animation:soft .5s var(--calm) .12s backwards}#next svg{animation:soft .5s var(--calm) .2s backwards}
+#stage.slid :is(#kw,#qq,#aa,#nn,#no2,#next svg){animation:in .32s ease-out backwards}
 #next.go svg{transform:translateY(-5px)}
 .pop{position:fixed;z-index:9;width:80px;height:80px;margin:-40px;border-radius:50%;display:grid;place-items:center;pointer-events:none;background:var(--ink);color:var(--bg);animation:pop .7s ease-out both}
 .pop::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ink);animation:ring .55s ease-out .08s both}
@@ -95,7 +96,7 @@ dialog h2{font-size:18px;font-weight:600;color:var(--ink)}dialog::backdrop{backg
 @keyframes ring{from{opacity:.5;transform:none}to{opacity:0;transform:scale(1.7)}}
 #medal{width:60px;height:60px;border-radius:50%;margin-top:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}#medal svg{width:32px;height:32px;stroke-width:1.8}
 #done>#medal{animation:grow .45s var(--lift) backwards}#medal path{animation-delay:.25s;animation-duration:.32s}
-dialog[open]{animation:grow .3s var(--calm)}dialog[open]::backdrop{animation:in .2s}
+dialog[open]{animation:grow .42s var(--calm)}dialog[open]::backdrop{animation:in .2s}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}.pop::after{display:none}}
 #kw{font-size:22px;line-height:1.6;text-wrap:balance}#kw b{font-weight:inherit}
 #kw.open{color:var(--soft)}#kw.open b{color:var(--ink)}
@@ -288,24 +289,27 @@ function order(cs){
 
 let view='';
 let raf=0,lead=0;
-function halt(){cancelAnimationFrame(raf);raf=0;$('tm').hidden=true}
+let line=null;
+function halt(){cancelAnimationFrame(raf);raf=0;line?.cancel();line=null;$('tm').hidden=true}
 function run(ms,f){
   halt();const b=$('tm');b.hidden=false;let el=-lead,t=performance.now();lead=0;
+  line=b.animate?.([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:ms,delay:-el,fill:'both'});const base=-el;
   const step=()=>{const n=performance.now();el+=Math.min(Math.max(n-t,0),250);t=n;
     if(el>=ms){halt();return f()}
-    b.style.setProperty('--left',Math.min(1,1-el/ms).toFixed(4));raf=requestAnimationFrame(step)};
+    if(line&&Math.abs(line.currentTime-base-el)>120)line.currentTime=base+el;
+    raf=requestAnimationFrame(step)};
   step();
 }
 const LIMIT=1e4;
-const SLIDE=380;let slidAt=-1e4;
-function slide(f,from=0,up=true){
+const SLIDE=520,CALM='cubic-bezier(.32,.72,0,1)';let slidAt=-1e4;
+function slide(f,from=0,up=true,v=0){
   const s=$('stage'),h=s.offsetHeight,g=s.cloneNode(true),top=$('card').scrollTop;
   for(const x of document.querySelectorAll('.ghost'))x.remove();
   s.style.transform='';
   if(!s.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
   lead=SLIDE;f();lead=0;if(view!=='study')return;
   g.className='ghost';g.inert=true;g.style.cssText=`left:${s.offsetLeft}px;top:${s.offsetTop}px;width:${s.offsetWidth}px;height:${h}px`;s.after(g);g.querySelector('#card').scrollTop=top;
-  const o={duration:SLIDE,easing:'cubic-bezier(.22,.9,.28,1)'},y=n=>({transform:`translateY(${n}px)`}),k=up?1:-1;
+  const ms=v?Math.max(360,Math.min(SLIDE,2.25*(h+from)/v)):SLIDE,o={duration:ms,easing:CALM},y=n=>({transform:`translate3d(0,${n}px,0)`}),k=up?1:-1;
   s.animate([y(k*h+from),y(0)],o);const a=g.animate([y(from),y(-k*h)],{...o,fill:'forwards'});a.onfinish=a.oncancel=()=>g.remove();
 }
 function show(v){view=v;if(v!=='study')halt();for(const i of ['load','home','study','done','list','weakpick'])$(i).hidden=i!==v;look();scrollTo(0,0);status()}
@@ -315,9 +319,10 @@ function confirmBox(h,p,y,f){$('askh').textContent=h;$('askmsg').textContent=p;$
 
 const pool=()=>cards.filter(c=>picks.g1.includes(c[1])&&picks.g2.includes(c[2])&&(!D.isNew||unseen(c).length));
 function opt(box,items,on,act){
+  if(box.children.length===items.length)return items.forEach(([v],i)=>box.children[i].setAttribute('aria-pressed',on(v)));
   box.replaceChildren(...items.map(([v,label])=>{const b=document.createElement('button'),s=document.createElement('span');
     s.textContent=s.dataset.t=label;b.append(s);b.setAttribute('aria-pressed',on(v));
-    b.onclick=()=>{const i=[...box.children].indexOf(b);act(v);drawHome();box.children[i].focus({preventScroll:true})};return b}));
+    b.onclick=()=>{act(v);drawHome()};return b}));
 }
 const toggle=row=>v=>{const a=picks[row];picks[row]=!a.includes(v)?[...a,v]:a.length>1?a.filter(x=>x!==v):a};
 function drawHome(){
@@ -365,7 +370,7 @@ function drawCard(){
   $('qq').textContent=askOf(c,s);
   $('aa').textContent=ansOf(c,s);$('aa').className=$('aa').textContent.length>13?'long':'';
   $('nn').textContent=s[2]?'':fresh(own(c,s)[2],t);$('no2').textContent=fresh(own(c,s)[3],t);
-  $('ans').hidden=$('next').hidden=!open;$('stage').className=open?'open':'';
+  $('ans').hidden=$('next').hidden=!open;$('stage').className=(open?'open':'')+(lead?' slid':'');
   $('undo').disabled=!hist.length;$('card').scrollTop=0;
   if(!open)run(LIMIT,timeUp);else halt();
 }
@@ -385,8 +390,8 @@ function mark(x,y){
   p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.5 4.2 4.2L18 8.5"/></svg>';
   document.body.append(p);setTimeout(()=>p.remove(),720);
 }
-function next(from=0){answer(false,from)}
-let sw=null,raised=0;const BAR=0,barMay=()=>!hid&&self!==top&&raised<BAR&&innerHeight<screen.height&&innerHeight>screen.height-53;
+function next(from=0,v=0){answer(false,from,v)}
+let sw=null,raised=0,paint=0;const BAR=0,barMay=()=>!hid&&self!==top&&raised<BAR&&innerHeight<screen.height&&innerHeight>screen.height-53;
 addEventListener('touchstart',e=>{
   const c=$('card'),t=e.touches[0];
   sw=e.touches.length>1?null:{x:t.clientX,y:t.clientY,py:t.clientY,d:0,v:0,t:e.timeStamp,t0:e.timeStamp,x1:t.clientX,on:!!t.target.closest?.('#stage'),go:view==='study'&&open&&!pend&&!barMay()&&c.scrollTop+c.clientHeight>=c.scrollHeight-1};
@@ -397,17 +402,17 @@ addEventListener('touchmove',e=>{
   const d=t.clientY-sw.y;if(sw.go&&sw.d===0&&Math.abs(t.clientX-sw.x)>Math.abs(d))sw.go=false;
   sw.x1=t.clientX;sw.far||=Math.hypot(sw.x1-sw.x,d)>16;sw.d=d;const hold=sw.go&&d<0&&raised>=BAR;
   if(hold&&e.cancelable)e.preventDefault();else raised=Math.max(0,Math.min(BAR,raised-dy));
-  if(sw.go)$('stage').style.transform=d<0?`translateY(${d}px)`:'';
-  if(sw.go)$('next').classList.toggle('go',d<-48);
+  if(sw.go&&!paint)paint=requestAnimationFrame(()=>{paint=0;if(!sw?.go)return;const d=sw.d;
+    $('stage').style.transform=d<0?`translate3d(0,${d}px,0)`:'';$('next').classList.toggle('go',d<-48)});
 },{passive:false});
 function drop(e){
   const w=sw;sw=null;if(!w)return;$('next').classList.remove('go');
   if(w.on&&!w.far&&e.type==='touchend'&&e.timeStamp-w.t0<350){touched=performance.now();drop0();return tap(w.x,w.y)}
   if(!w.go){if(w.d<-40&&barMay())raised=BAR;return}
-  if(open&&(w.d<-48||(w.d<-24&&w.v<-.3&&!(tapAt&&performance.now()-tapAt.n<420))||(e.type==='touchcancel'&&w.d<-8))){slidAt=performance.now();return next(Math.min(0,w.d))}
+  if(open&&(w.d<-48||(w.d<-24&&w.v<-.3&&!(tapAt&&performance.now()-tapAt.n<420))||(e.type==='touchcancel'&&w.d<-8))){slidAt=performance.now();return next(Math.min(0,w.d),e.timeStamp-w.t<80?Math.max(0,-w.v):0)}
   drop0();
 }
-function drop0(){const s=$('stage'),from=s.style.transform;s.style.transform='';if(from&&s.animate)s.animate([{transform:from},{transform:'none'}],{duration:220,easing:'ease-out'})}
+function drop0(){const s=$('stage'),from=s.style.transform;s.style.transform='';if(from&&s.animate)s.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:380,easing:CALM})}
 addEventListener('touchend',drop);addEventListener('touchcancel',drop);
 for(const e of ['resize','pageshow'])addEventListener(e,()=>{raised=0});
 function later(ses,id){
@@ -422,9 +427,9 @@ function away(l){
   for(const i of hot){const n=s.list.length;later(s,i);if(s.list.length===n)s.list.push(i)}
   return s.list;
 }
-function answer(ok,from=0){
+function answer(ok,from=0,v=0){
   if(!open||early(250))return drop0();
-  slide(()=>{record(ok);if(game())drawCard();else drawDone()},from);save();
+  slide(()=>{record(ok);if(game())drawCard();else drawDone()},from,true,v);save();
 }
 function record(ok){
   const ses=game(),id=ses.list[ses.pos],old=D.st[id]||[0,0,0,0,0,-1];
