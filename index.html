@@ -94,7 +94,7 @@ dialog h2{font-size:18px;font-weight:600;color:var(--ink)}dialog::backdrop{backg
 .pop svg{width:42px;height:42px;stroke-width:2}.pop path,#medal path{stroke-dasharray:1;animation:draw .24s ease-out .08s backwards}
 @keyframes pop{0%{opacity:0;transform:scale(.6)}24%{opacity:1;transform:scale(1.07)}38%,68%{opacity:1;transform:none}100%{opacity:0;transform:scale(.92)}}
 @keyframes ring{from{opacity:.5;transform:none}to{opacity:0;transform:scale(1.7)}}
-#medal{width:60px;height:60px;border-radius:50%;margin-top:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}#medal svg{width:32px;height:32px;stroke-width:1.8}
+#dundo{align-self:flex-end;margin-right:-10px}#medal{width:60px;height:60px;border-radius:50%;margin-top:-30px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}#medal svg{width:32px;height:32px;stroke-width:1.8}
 #done>#medal{animation:grow .45s var(--lift) backwards}#medal path{animation-delay:.25s;animation-duration:.32s}
 dialog[open]{animation:grow .42s var(--calm)}dialog[open]::backdrop{animation:in .2s}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}.pop::after{display:none}}
@@ -136,6 +136,7 @@ html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{di
 </main>
 
 <main id="done" class="view page" hidden>
+  <button id="dundo" class="icon" aria-label="되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <div id="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m6 12.5 4.2 4.2L18 8.5"/></svg></div><h1>다 풀었어요</h1><p id="doneinfo"></p><ul id="donelist"></ul>
   <div class="stick"><button id="again" class="big"></button><button id="dhome" class="link" style="text-align:center">처음 화면</button></div>
 </main>
@@ -347,7 +348,8 @@ function drawWeak(){
 }
 function playWeak(k){if(okS(D.wk[k]))return resume(k);const w=weakCards(k).map(c=>c[0]);if(w.length)begin(away(chunks(w)),k)}
 function begin(list,to){slot=to;pend=0;setGame({list,pos:0,total:list.length,wrongs:{},at:null});bump();hist=[];open=false;show('study');drawCard();save()}
-function resume(to){slot=to;pend=0;if(!okS(game()))return home();hist=[];open=false;show('study');drawCard()}
+const live=()=>{const h=hist.at(-1),g=game();return!!h&&h.slot===slot&&!!g&&g.pos===h.ses.pos+1&&g.total===h.ses.total&&!!D.st[h.id]&&D.st[h.id][3]===h.t};
+function resume(to){slot=to;pend=0;if(!okS(game()))return home();if(!live())hist=[];open=false;show('study');drawCard()}
 
 function choose(c){
   const id=c[0],all=sents(c),u=Array.isArray(used[id])?used[id]:[],seq=Array.isArray(rec[id])?rec[id]:u;
@@ -442,17 +444,17 @@ function record(ok){
   if(!ok){bad[id]=k;ses.wrongs[id]=(ses.wrongs[id]||0)+1;later(ses,id)}
   ses.at=null;
   if(ses.pos>=ses.list.length){last=ses;setGame(null)}
-  bump();
+  Object.assign(hist.at(-1),{slot,t:D.st[id][3]});bump();
 }
 function undo(){
   if(pend){clearTimeout(pend);pend=0;return}
-  const h=hist.pop();if(!h)return;slide(()=>back(h),0,false);
+  const h=hist.pop();if(!h)return;if(view==='done')return back(h);slide(()=>back(h),0,false);
 }
 function back(h){
   const o=h.old;
   D.st[h.id]=[o[0],o[1],o[2],Math.max(Date.now(),D.st[h.id][3]+1),o[4],o[5]];
   if(h.m)D.miss[h.id]=h.m;else delete D.miss[h.id];
-  setGame(h.ses);open=true;tapAt=null;openAt=performance.now();bump();drawCard();save();
+  setGame(h.ses);open=true;tapAt=null;openAt=performance.now();bump();if(view!=='study')show('study');drawCard();save();
 }
 function li(c,right,extra){
   const l=document.createElement('li'),x=document.createElement('span'),b=document.createElement('b'),k=bad[c[0]],s=c[9][sents(c).includes(k)?k:sents(c)[0]];
@@ -483,7 +485,7 @@ for(const i of ['dhome','lback','wback'])$(i).onclick=home;
 $('tolist').onclick=()=>{kmsg('');drawList();show('list')};
 $('again').onclick=()=>begin(mix(Object.keys(last.wrongs)),slot);
 $('stage').onclick=e=>{if(performance.now()-touched>700)tap(e.clientX,e.clientY)};
-$('undo').onclick=undo;
+$('undo').onclick=$('dundo').onclick=undo;
 addEventListener('keydown',e=>{if(view!=='study')return;
   if(e.key===' '||e.key==='Enter'){if(!e.target.closest?.('button')){e.preventDefault();flip()}}
   else if(e.key==='ArrowDown'&&open&&!pend)next();
