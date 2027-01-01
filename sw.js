@@ -1,4 +1,4 @@
-// 인터넷이 되면 새 것을, 안 되거나 3초 넘게 느리면 저장해 둔 것을 쓴다. 판 6d39b40c
+// 인터넷이 되면 새 것을, 안 되거나 3초 넘게 느리면 저장해 둔 것을 쓴다. 판 28e1ebd2
 const F=['./','cards.enc','start.enc','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open('v1').then(c=>c.addAll(F.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
