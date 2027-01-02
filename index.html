@@ -106,33 +106,37 @@ li span{color:var(--soft)}li b{font-weight:600}
 html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{display:none}
 #lock{max-width:280px;margin:auto;padding:32vh 0 0;display:grid;gap:14px;text-align:center}#lock input{width:100%;height:52px;border:0;border-radius:14px;background:var(--fill);text-align:center;font-size:20px;letter-spacing:.08em;outline-offset:2px}
 .keep{display:flex;justify-content:space-between;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}.keep button{font-size:14px;font-weight:500;color:var(--soft)}#kmsg,#ymsg{font-size:14px;color:var(--soft)}#ymsg{margin-top:auto;padding-top:16px}#ymsg+.keep{margin-top:0;padding-top:0}
+#nav{display:none}
 @media(min-width:700px) and (min-height:600px){
-  .view{max-width:640px;padding-top:calc(28px + env(safe-area-inset-top))}h1{font-size:32px}#sum{font-size:15px}#tolist{font-size:16px}
-  .rows button{min-height:58px;font-size:18px}.rows small{font-size:16px}.opts button{min-height:56px;font-size:18px;padding:0 11px}.opts{margin-left:-11px}.big{font-size:18px;min-height:62px;border-radius:31px}
-  .bar span{font-size:17px}#kw{font-size:28px}#qq{font-size:19px;margin-top:18px}#aa{font-size:36px}#aa.long{font-size:30px}#nn{font-size:18px}#no2{font-size:17px;margin-top:6px}
-  li{font-size:17px;padding:14px 0}li small,#linfo,#doneinfo{font-size:16px}
+  :root{--card:light-dark(#f4f4f5,#18181a);--on:light-dark(#fff,#37373b);--f:clamp(18px,2.35vh,23px);--h:clamp(58px,8.2vh,84px)}
+  .view{max-width:680px;padding-top:calc(32px + env(safe-area-inset-top))}
+  h1{font-size:34px}#sum{font-size:17px}#tolist,.link{font-size:17px}.rows button{min-height:60px;font-size:20px}.rows small{font-size:18px}
+  .pick{display:grid;gap:14px;padding:28px 0 22px}.opts{margin:0;display:grid;gap:5px;padding:5px;border-radius:22px;background:var(--card);grid-auto-flow:column;grid-auto-columns:1fr}#g2{grid-auto-columns:auto}
+  .opts button{min-height:var(--h);font-size:var(--f);padding:0 8px;border-radius:17px;transition:transform .3s var(--lift),background .2s,color .2s}.opts [aria-pressed=true]{background:var(--on)}
+  .big{min-height:var(--h);border-radius:22px;font-size:var(--f)}
+  #study{max-width:none;padding:calc(14px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom))}#study .save{display:none}
+  .bar{padding-bottom:10px}.bar span{font-size:19px}.bar svg{width:28px;height:28px}#tm{bottom:12px;width:44px;margin-left:-22px;height:3px}
+  #stage,.ghost{background:var(--card);border-radius:36px}#card{padding:24px 48px;grid-template-rows:minmax(min-content,55%) auto}.acts{margin:0;min-height:72px}#next svg{width:28px;height:28px}
+  #ask1{padding-bottom:5.5vh}#kw{font-size:clamp(30px,5.1vh,54px);line-height:1.42;max-width:22em;margin-inline:auto}#qq{font-size:clamp(20px,2.8vh,29px);margin-top:20px}
+  #aa{font-size:clamp(40px,7vh,74px);line-height:1.22}#aa.long{font-size:clamp(34px,5.2vh,56px);line-height:1.3}#nn{font-size:clamp(19px,2.8vh,28px);margin-top:18px}#no2{font-size:clamp(17px,2.4vh,24px);margin-top:8px}
+  .pop{width:112px;height:112px;margin:-56px}.pop svg{width:58px;height:58px}
+  #linfo,#doneinfo{font-size:18px}li{font-size:20px;padding:20px 0;gap:4px 24px}li b{font-size:23px}li small{font-size:17px}li em{font-size:19px}
+  dialog{width:440px;padding:32px;border-radius:30px}dialog h2{font-size:24px}dialog p{font-size:18px;margin:8px 0 24px}
+  .keep button,#kmsg,#ymsg{font-size:16px}
 }
-#side{display:none}
 @media(min-width:900px) and (min-height:600px) and (orientation:landscape){
-  .view{max-width:1080px;padding-inline:36px}
-  #home{display:grid;grid-template:1fr auto auto auto auto auto 1.15fr/1fr 1.12fr;column-gap:20px}
-  #home>.row{grid-area:2/1/3/3}#home h1{font-size:38px}#sum{grid-area:3/1/4/3;font-size:16px;margin:2px 0 26px}#tolist{font-size:17px}
-  #home::before{content:"";grid-area:4/2/7/3;background:var(--fill);border-radius:30px}#side{display:flex;flex-direction:column;grid-area:4/1/7/2;background:var(--fill);border-radius:30px;padding:28px 32px 24px}
-  #side h2{font-size:19px;font-weight:600;line-height:54px}#side .rows{margin-top:0;flex:1;display:grid}#side .rows button{min-height:66px;font-size:19px;transition:transform .3s var(--lift),opacity .12s}#side .rows small{font-size:17px}
-  #quick{display:contents}#weak{display:none}.pick{grid-area:4/2;margin:0;padding:26px 32px 22px}.opts button{min-height:58px;font-size:19px}
-  #home .stick{grid-area:6/2;position:static;background:none;padding:0 32px 32px}#home .save{display:none}
-  #resume{grid-area:5/2;margin:0 32px 12px;width:auto;min-height:64px;border-radius:32px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:600;justify-content:center;gap:10px}#resume small{margin:0;font-size:17px;color:inherit;opacity:.6}
-  #start{min-height:64px;border-radius:32px;font-size:19px}#home.has #start{background:var(--bg);color:var(--ink)}
-  #home:has(#side[hidden])::before,#home:has(#side[hidden])>:is(.pick,.stick),#home:has(#side[hidden]) #resume{grid-column:1/3}
-  #study .bar{margin-inline:-6px}.bar span{font-size:19px}.bar svg{width:28px;height:28px}#card{grid-template-rows:minmax(min-content,47%) auto}#ask1{padding-bottom:52px}
-  #kw{font-size:40px;line-height:1.45}#qq{font-size:24px;margin-top:22px}#aa{font-size:58px;line-height:1.25}#aa.long{font-size:44px}#nn{font-size:24px;margin-top:16px}#no2{font-size:21px;margin-top:8px}
-  #list,#done:not(:has(#donelist:empty)){height:100%;display:grid;grid-template:auto auto auto 1fr auto auto auto/330px 1fr;gap:0 64px;overflow:hidden}
-  #lback{grid-area:1/1;justify-self:start}#list h1{grid-area:2/1;margin-top:14px;font-size:34px}#linfo{grid-area:3/1;margin-top:12px}#kmsg{grid-area:5/1;padding-bottom:8px}#ymsg{grid-area:6/1;margin:0;padding:0}#ymsg+.keep{grid-area:7/1;padding-top:6px}
-  #llist,#donelist{grid-area:1/2/8/3;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--fill);border-radius:30px 30px 0 0;padding:16px 32px calc(28px + env(safe-area-inset-bottom))}#llist:empty{display:none}
-  li{font-size:19px;padding:17px 0}li b{font-size:21px}li small{font-size:16px}
-  #dundo{grid-area:1/1;justify-self:start;margin:0 0 0 -10px}#done:not(:has(#donelist:empty)) #medal{grid-area:2/1;margin-top:26px}#done h1{font-size:34px}#done:not(:has(#donelist:empty)) h1{grid-area:3/1;margin-top:22px}#done:not(:has(#donelist:empty)) #doneinfo{grid-area:4/1;margin-top:12px;font-size:18px}#done:not(:has(#donelist:empty)) .stick{grid-area:7/1}
-  #done:has(#donelist:empty){max-width:520px;justify-content:center}#done:has(#donelist:empty) .stick{margin-top:24px}
-  dialog{width:420px;padding:30px;border-radius:28px}dialog h2{font-size:22px}dialog p{font-size:17px}
+  :root{--nav:clamp(300px,29vw,390px)}
+  body:is([data-v=home],[data-v=list]) #nav{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--card);padding:calc(34px + env(safe-area-inset-top)) 18px 24px;overflow-y:auto}
+  #nav h1{font-size:32px;padding:0 16px}#nsum{font-size:16px;padding:0 16px;margin-top:4px}
+  #nav nav{margin-top:28px;display:grid;gap:4px}#nav button{width:100%;min-height:clamp(54px,7vh,68px);padding:0 16px;border-radius:16px;font-size:clamp(18px,2.3vh,21px);font-weight:500;text-align:left;display:flex;align-items:center;gap:8px;transition:transform .3s var(--lift),background .15s}#nav button:active{transform:scale(.98);background:var(--on)}
+  body[data-v=home] #nhome,body[data-v=list] #nlist{background:var(--on);font-weight:600}
+  #side{margin-top:32px}#side h2{font-size:16px;font-weight:500;color:var(--soft);padding:0 16px 8px}#nav small{white-space:nowrap;margin-left:auto;font-size:17px;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}#nav small.on{color:var(--ink);font-weight:600}
+  #home,#list{margin-left:var(--nav);margin-right:0;max-width:none;padding-inline:max(40px,calc((100vw - var(--nav) - 620px)/2))}
+  #home>.row,#sum,#weak,#home .save{display:none}#home{justify-content:center;padding-block:24px}.pick{margin:0;padding:0 0 26px}#home .stick{position:static;padding:0}
+  #quick{margin:0 0 12px}#resume{min-height:var(--h);border-radius:22px;background:var(--ink);color:var(--bg);font-size:var(--f);font-weight:600;justify-content:center;gap:12px}#resume small{margin:0;font-size:var(--f);color:inherit;opacity:.55}#quick{order:1}#home .stick{order:2}
+  #home.has #start{background:var(--card);color:var(--ink)}
+  #list{padding-inline:max(40px,calc((100vw - var(--nav) - 720px)/2));padding-top:calc(40px + env(safe-area-inset-top))}#lback{display:none}
+  #done{max-width:720px}
 }
 
 </style>
@@ -143,11 +147,12 @@ html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{di
 
 <form id="lock" hidden><p id="lockmsg">받은 숫자 12자리를 넣어 주세요</p><input id="code" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="숫자 12자리"><button class="big">열기</button></form>
 
+<aside id="nav"><h1>기출 문장</h1><p id="nsum" class="soft"></p><nav><button id="nhome">문제 풀기</button><button id="nlist">틀린 기록</button></nav><section id="side" aria-labelledby="sideh"><h2 id="sideh">자주 틀리는 문장</h2><div id="slist"></div></section></aside>
+
 <main id="home" class="view" hidden>
   <div class="row"><h1>기출 문장</h1><button id="tolist" class="link soft">틀린 기록</button></div>
   <p id="sum" class="soft"></p>
   <div id="quick" class="rows" hidden><button id="resume" hidden>이어서 하기<small id="resumeinfo"></small></button><button id="weak" hidden>자주 틀리는 문장<small id="weakinfo"></small></button></div>
-  <section id="side" aria-labelledby="sideh"><h2 id="sideh">자주 틀리는 문장</h2><div id="slist" class="rows"></div></section>
   <div class="pick">
     <section><div class="opts" id="g1" role="group" aria-label="단계"></div></section>
     <section><div class="opts" id="g2" role="group" aria-label="시대"></div></section>
@@ -350,7 +355,7 @@ function slide(f,from=0,up=true,v=0){
   const ms=v?Math.max(360,Math.min(SLIDE,2.25*(h+from)/v)):SLIDE,o={duration:ms,easing:CALM},y=n=>({transform:`translate3d(0,${n}px,0)`}),k=up?1:-1;
   s.animate([y(k*h+from),y(0)],o);const a=g.animate([y(from),y(-k*h)],{...o,fill:'forwards'});a.onfinish=a.oncancel=()=>g.remove();
 }
-function show(v){view=v;if(v!=='study')halt();for(const i of ['load','home','study','done','list','weakpick'])$(i).hidden=i!==v;look();scrollTo(0,0);status();if(v!=='study')soonY()}
+function show(v){view=v;if(v!=='study')halt();for(const i of ['load','home','study','done','list','weakpick'])$(i).hidden=i!==v;document.body.dataset.v=v;look();scrollTo(0,0);status();if(v!=='study'){soonY();freshV()}}
 const home=()=>{drawHome();show('home')};
 let askYes=()=>{};
 function confirmBox(h,p,y,f){$('askh').textContent=h;$('askmsg').textContent=p;$('yes').textContent=y;askYes=f;$('ask').showModal()}
@@ -367,7 +372,7 @@ function drawHome(){
   const st=D.st,sum=f=>cards.reduce((n,c)=>n+f(c),0),n=sum(c=>st[c[0]]&&st[c[0]][0]+st[c[0]][1]>0?1:0),all=sum(c=>c[9].length);
   $('sum').textContent=D.isNew?`${all.toLocaleString()}문장 중 ${(all-sum(c=>unseen(c).length)).toLocaleString()}문장 봤어요`:`${cards.length.toLocaleString()}문제 중 ${n.toLocaleString()}문제 봤어요`;
   const s=okS(D.ses)?D.ses:null;$('resume').hidden=!s;if(s)$('resumeinfo').textContent=prog(s);
-  const w=weakCards().length,on=parts().some(([k])=>okS(D.wk[k]));$('weak').hidden=!w&&!on;$('weakinfo').textContent=w+'문제';$('quick').hidden=!s&&!w&&!on;$('side').hidden=!w&&!on;$('home').classList.toggle('has',!!s);drawWeak('slist');
+  const w=weakCards().length,on=parts().some(([k])=>okS(D.wk[k]));$('weak').hidden=!w&&!on;$('weakinfo').textContent=w+'문제';$('quick').hidden=!s&&!w&&!on;$('side').hidden=!w&&!on;$('home').classList.toggle('has',!!s);$('nsum').textContent=$('sum').textContent;drawWeak('slist');for(const s of document.querySelectorAll('#slist small'))if(s.textContent.startsWith('이어서')){s.textContent=s.textContent.replace('이어서 하기 ','');s.className='on';s.setAttribute('aria-label','이어서 하기 '+s.textContent)}
   opt($('g1'),A1,v=>picks.g1.includes(v),toggle('g1'));
   opt($('g2'),A2,v=>picks.g2.includes(v),toggle('g2'));
   opt($('g3'),[[false,'모든 문장'],[true,'안 본 문장']],v=>v===D.isNew,v=>{D.isNew=v;saveLocal()});
@@ -504,7 +509,7 @@ function drawDone(){
   $('doneinfo').textContent=w.length?`${last.total}문제 중 ${last.total-w.length}문제는 한 번에 맞혔고, ${w.length}문제는 틀렸어요.`:`${last.total}문제를 모두 한 번에 맞혔어요.`;
   $('donelist').replaceChildren(...w.map(([i,n])=>li(map.get(i),n)));
   $('again').hidden=!w.length;$('again').textContent=`틀렸던 ${w.length}문제만 다시`;
-  $('donelist').scrollTop=0;show('done');
+  show('done');
 }
 function drawList(){
   const st=D.st,by=(a,b)=>st[b[0]][0]-st[a[0]][0],d=cards,wk=d.filter(c=>weak(st[c[0]])).sort(by),in3=new Set(wk),w=[...wk,...d.filter(c=>st[c[0]]&&st[c[0]][0]>0&&!in3.has(c)).sort(by)];
@@ -520,7 +525,7 @@ $('weak').onclick=()=>{drawWeak();show('weakpick')};
 $('quit').onclick=()=>{if(pend){clearTimeout(pend);pend=0;record(true);save()}
   if(slot!==null&&!wide()){drawWeak();show('weakpick')}else home()};
 for(const i of ['dhome','lback','wback'])$(i).onclick=home;
-$('tolist').onclick=()=>{kmsg('');drawList();$('llist').scrollTop=0;show('list')};
+$('tolist').onclick=()=>{kmsg('');drawList();show('list')};
 $('again').onclick=()=>begin(mix(Object.keys(last.wrongs)),slot);
 $('stage').onclick=e=>{if(performance.now()-touched>700)tap(e.clientX,e.clientY)};
 $('undo').onclick=$('dundo').onclick=undo;
@@ -604,7 +609,7 @@ async function first(){
 }
 const RS=window.HSR||['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub'];
 const Y={sk:null,pub:'',aes:null,dev:'',at:0,h:'',ev:null,rs:[],timer:0,sentAt:0,busy:false,more:false,b:{},n:{},synced:false,ids:new Set()};
-const docsNow=()=>[{id:'st.0',data:{e:D.st}},{id:'seen.0',data:{m:D.seen}},{id:'ses',data:{t:D.sesT,json:JSON.stringify(D.ses),wk:JSON.stringify(D.wk),miss:JSON.stringify(D.miss),gt:D.gt,bak:bakOf()}}];
+const docsNow=()=>[{id:'st.0',data:{e:D.st}},{id:'seen.0',data:{m:D.seen}},{id:'ses',data:{t:D.sesT,json:JSON.stringify(D.ses),wk:JSON.stringify(D.wk),miss:JSON.stringify(D.miss),gt:D.gt,bak:bakOf(),v:VER}}];
 const hashOf=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)};
 const pipe=async(b,T,f)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new T(f))).arrayBuffer());
 async function packY(s){
@@ -711,6 +716,16 @@ $('kin').onclick=()=>$('kfile').click();
 $('kfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   const o=parseJ(await f.text());if(!isObj(o)||o.app!=='hs1'||!Array.isArray(o.docs))return kmsg('이 앱에서 보관한 기록 파일이 아니에요.');
   joinY(o.docs);drawList();soonY();kmsg(localOk?'기록을 불러왔어요.':'기록을 저장하지 못했어요.')};
+$('nhome').onclick=home;$('nlist').onclick=()=>$('tolist').click();
+const VER='1f201145';let newV='';
+async function freshV(){
+  if(!newV){if(Date.now()-freshV.t<2e4)return;freshV.t=Date.now();try{const r=await fetch('v.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{8}$/.test(v)||v===VER)return;newV=v}catch(e){return}}
+  if(['study','done'].includes(view)||document.querySelector('dialog[open]')||LS.get('hs1.v')===newV+Math.floor(Date.now()/6e5))return;
+  LS.set('hs1.v',newV+Math.floor(Date.now()/6e5));
+  try{const c=await caches.open('v1');await Promise.all(['./','cards.enc'].map(async f=>{const r=await fetch(f,{cache:'no-cache'});if(r.ok)await c.put(f,r)}))}catch(e){}
+  if(view!=='study')location.reload();
+}
+freshV.t=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(freshV,300)});
 navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
 boot();
 }
