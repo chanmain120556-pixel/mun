@@ -106,37 +106,25 @@ li span{color:var(--soft)}li b{font-weight:600}
 html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{display:none}
 #lock{max-width:280px;margin:auto;padding:32vh 0 0;display:grid;gap:14px;text-align:center}#lock input{width:100%;height:52px;border:0;border-radius:14px;background:var(--fill);text-align:center;font-size:20px;letter-spacing:.08em;outline-offset:2px}
 .keep{display:flex;justify-content:space-between;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}.keep button{font-size:14px;font-weight:500;color:var(--soft)}#kmsg,#ymsg{font-size:14px;color:var(--soft)}#ymsg{margin-top:auto;padding-top:16px}#ymsg+.keep{margin-top:0;padding-top:0}
-#nav{display:none}
 @media(min-width:700px) and (min-height:600px){
-  :root{--card:light-dark(#f4f4f5,#18181a);--on:light-dark(#fff,#37373b);--f:clamp(18px,2.35vh,23px);--h:clamp(58px,8.2vh,84px)}
-  .view{max-width:680px;padding-top:calc(32px + env(safe-area-inset-top))}
-  h1{font-size:34px}#sum{font-size:17px}#tolist,.link{font-size:17px}.rows button{min-height:60px;font-size:20px}.rows small{font-size:18px}
-  .pick{display:grid;gap:14px;padding:28px 0 22px}.opts{margin:0;display:grid;gap:5px;padding:5px;border-radius:22px;background:var(--card);grid-auto-flow:column;grid-auto-columns:1fr}#g2{grid-auto-columns:auto}
-  .opts button{min-height:var(--h);font-size:var(--f);padding:0 8px;border-radius:17px;transition:transform .3s var(--lift),background .2s,color .2s}.opts [aria-pressed=true]{background:var(--on)}
-  .big{min-height:var(--h);border-radius:22px;font-size:var(--f)}
-  #study{max-width:none;padding:calc(14px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom))}#study .save{display:none}
-  .bar{padding-bottom:10px}.bar span{font-size:19px}.bar svg{width:28px;height:28px}#tm{bottom:12px;width:44px;margin-left:-22px;height:3px}
-  #stage,.ghost{background:var(--card);border-radius:36px}#card{padding:24px 48px;grid-template-rows:minmax(min-content,55%) auto}.acts{margin:0;min-height:72px}#next svg{width:28px;height:28px}
-  #ask1{padding-bottom:5.5vh}#kw{font-size:clamp(30px,5.1vh,54px);line-height:1.42;max-width:22em;margin-inline:auto}#qq{font-size:clamp(20px,2.8vh,29px);margin-top:20px}
-  #aa{font-size:clamp(40px,7vh,74px);line-height:1.22}#aa.long{font-size:clamp(34px,5.2vh,56px);line-height:1.3}#nn{font-size:clamp(19px,2.8vh,28px);margin-top:18px}#no2{font-size:clamp(17px,2.4vh,24px);margin-top:8px}
-  .pop{width:112px;height:112px;margin:-56px}.pop svg{width:58px;height:58px}
-  #linfo,#doneinfo{font-size:18px}li{font-size:20px;padding:20px 0;gap:4px 24px}li b{font-size:23px}li small{font-size:17px}li em{font-size:19px}
-  dialog{width:440px;padding:32px;border-radius:30px}dialog h2{font-size:24px}dialog p{font-size:18px;margin:8px 0 24px}
-  .keep button,#kmsg,#ymsg{font-size:16px}
-}
-@media(min-width:900px) and (min-height:600px) and (orientation:landscape){
-  :root{--nav:clamp(300px,29vw,390px)}
-  body:is([data-v=home],[data-v=list]) #nav{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--card);padding:calc(34px + env(safe-area-inset-top)) 18px 24px;overflow-y:auto}
-  #nav h1{font-size:32px;padding:0 16px}#nsum{font-size:16px;padding:0 16px;margin-top:4px}
-  #nav nav{margin-top:28px;display:grid;gap:4px}#nav button{width:100%;min-height:clamp(54px,7vh,68px);padding:0 16px;border-radius:16px;font-size:clamp(18px,2.3vh,21px);font-weight:500;text-align:left;display:flex;align-items:center;gap:8px;transition:transform .3s var(--lift),background .15s}#nav button:active{transform:scale(.98);background:var(--on)}
-  body[data-v=home] #nhome,body[data-v=list] #nlist{background:var(--on);font-weight:600}
-  #side{margin-top:32px}#side h2{font-size:16px;font-weight:500;color:var(--soft);padding:0 16px 8px}#nav small{white-space:nowrap;margin-left:auto;font-size:17px;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}#nav small.on{color:var(--ink);font-weight:600}
-  #home,#list{margin-left:var(--nav);margin-right:0;max-width:none;padding-inline:max(40px,calc((100vw - var(--nav) - 620px)/2))}
-  #home>.row,#sum,#weak,#home .save{display:none}#home{justify-content:center;padding-block:24px}.pick{margin:0;padding:0 0 26px}#home .stick{position:static;padding:0}
-  #quick{margin:0 0 12px}#resume{min-height:var(--h);border-radius:22px;background:var(--ink);color:var(--bg);font-size:var(--f);font-weight:600;justify-content:center;gap:12px}#resume small{margin:0;font-size:var(--f);color:inherit;opacity:.55}#quick{order:1}#home .stick{order:2}
-  #home.has #start{background:var(--card);color:var(--ink)}
-  #list{padding-inline:max(40px,calc((100vw - var(--nav) - 720px)/2));padding-top:calc(40px + env(safe-area-inset-top))}#lback{display:none}
-  #done{max-width:720px}
+  :root{--u:clamp(1.18px,.158vh,1.5px)}
+  button{min-height:calc(44*var(--u))}svg{width:calc(24*var(--u));height:calc(24*var(--u))}.icon{width:calc(44*var(--u))}
+  .view{max-width:calc(580*var(--u));padding:calc(22*var(--u) + env(safe-area-inset-top)) calc(24*var(--u)) 0}
+  h1{font-size:calc(26*var(--u))}#sum{font-size:calc(13.5*var(--u))}#tolist{font-size:calc(14.5*var(--u))}.link{font-size:calc(16*var(--u))}
+  .rows{margin-top:calc(20*var(--u))}.rows button{min-height:calc(50*var(--u));font-size:calc(16*var(--u))}.rows small{font-size:calc(14.5*var(--u))}
+  .pick{padding:calc(24*var(--u)) 0 calc(16*var(--u))}.opts{margin-left:calc(-10*var(--u))}.opts button{min-height:calc(48*var(--u));padding:0 calc(10*var(--u));font-size:calc(16*var(--u))}
+  .big{min-height:calc(58*var(--u));border-radius:calc(29*var(--u));font-size:calc(16*var(--u))}.stick{padding:calc(12*var(--u)) 0 calc(14*var(--u) + env(safe-area-inset-bottom))}
+  #study{max-width:none;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(12*var(--u) + env(safe-area-inset-bottom))}
+  .bar span{font-size:calc(15*var(--u))}#tm{width:calc(32*var(--u));margin-left:calc(-16*var(--u));bottom:calc(4*var(--u))}
+  #card{padding:calc(16*var(--u)) 0;grid-template-rows:minmax(min-content,51%) auto}#ask1{padding-bottom:calc(40*var(--u))}
+  #kw,#kw.long{font-size:calc(32*var(--u));line-height:1.38;max-width:19em;margin-inline:auto}#qq{font-size:calc(17*var(--u));margin-top:calc(14*var(--u))}
+  #aa{font-size:calc(34*var(--u))}#aa.long{font-size:calc(27*var(--u));line-height:1.45}#nn{font-size:calc(17*var(--u));margin-top:calc(12*var(--u))}#no2{font-size:calc(15*var(--u))}
+  .acts,.acts button{min-height:calc(58*var(--u))}
+  .pop{width:calc(80*var(--u));height:calc(80*var(--u));margin:calc(-40*var(--u))}.pop svg{width:calc(42*var(--u));height:calc(42*var(--u))}
+  .page{gap:calc(14*var(--u))}#linfo,#doneinfo{font-size:calc(15*var(--u))}li{font-size:calc(16*var(--u));padding:calc(12*var(--u)) 0}li small{font-size:calc(14*var(--u))}
+  #medal{width:calc(60*var(--u));height:calc(60*var(--u));margin-top:calc(-30*var(--u))}#medal svg{width:calc(32*var(--u));height:calc(32*var(--u))}
+  dialog{width:calc(340*var(--u));padding:calc(22*var(--u));border-radius:calc(18*var(--u))}dialog h2{font-size:calc(18*var(--u))}dialog p{font-size:calc(16*var(--u));margin:calc(4*var(--u)) 0 calc(18*var(--u))}
+  .keep button,#kmsg,#ymsg{font-size:calc(14*var(--u))}
 }
 
 </style>
@@ -146,8 +134,6 @@ html,body{overscroll-behavior:none}*{scrollbar-width:none}::-webkit-scrollbar{di
 <div id="load"><p id="loadmsg">문장을 불러오는 중</p><button id="retry" class="link" hidden>다시 불러오기</button></div>
 
 <form id="lock" hidden><p id="lockmsg">받은 숫자 12자리를 넣어 주세요</p><input id="code" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="숫자 12자리"><button class="big">열기</button></form>
-
-<aside id="nav"><h1>기출 문장</h1><p id="nsum" class="soft"></p><nav><button id="nhome">문제 풀기</button><button id="nlist">틀린 기록</button></nav><section id="side" aria-labelledby="sideh"><h2 id="sideh">자주 틀리는 문장</h2><div id="slist"></div></section></aside>
 
 <main id="home" class="view" hidden>
   <div class="row"><h1>기출 문장</h1><button id="tolist" class="link soft">틀린 기록</button></div>
@@ -372,7 +358,7 @@ function drawHome(){
   const st=D.st,sum=f=>cards.reduce((n,c)=>n+f(c),0),n=sum(c=>st[c[0]]&&st[c[0]][0]+st[c[0]][1]>0?1:0),all=sum(c=>c[9].length);
   $('sum').textContent=D.isNew?`${all.toLocaleString()}문장 중 ${(all-sum(c=>unseen(c).length)).toLocaleString()}문장 봤어요`:`${cards.length.toLocaleString()}문제 중 ${n.toLocaleString()}문제 봤어요`;
   const s=okS(D.ses)?D.ses:null;$('resume').hidden=!s;if(s)$('resumeinfo').textContent=prog(s);
-  const w=weakCards().length,on=parts().some(([k])=>okS(D.wk[k]));$('weak').hidden=!w&&!on;$('weakinfo').textContent=w+'문제';$('quick').hidden=!s&&!w&&!on;$('side').hidden=!w&&!on;$('home').classList.toggle('has',!!s);$('nsum').textContent=$('sum').textContent;drawWeak('slist');for(const s of document.querySelectorAll('#slist small'))if(s.textContent.startsWith('이어서')){s.textContent=s.textContent.replace('이어서 하기 ','');s.className='on';s.setAttribute('aria-label','이어서 하기 '+s.textContent)}
+  const w=weakCards().length,on=parts().some(([k])=>okS(D.wk[k]));$('weak').hidden=!w&&!on;$('weakinfo').textContent=w+'문제';$('quick').hidden=!s&&!w&&!on;
   opt($('g1'),A1,v=>picks.g1.includes(v),toggle('g1'));
   opt($('g2'),A2,v=>picks.g2.includes(v),toggle('g2'));
   opt($('g3'),[[false,'모든 문장'],[true,'안 본 문장']],v=>v===D.isNew,v=>{D.isNew=v;saveLocal()});
@@ -384,9 +370,8 @@ const bumpOf=k=>{D.gt[k]=D.sesT=Math.max(Date.now(),D.sesT+1);Y.n[k]=(Y.n[k]||0)
 let slot=null;
 const game=()=>slot===null?D.ses:D.wk[slot];
 function setGame(s){if(slot===null){D.ses=s;if(!s)LS.set('hs1.g','')}else if(s)D.wk[slot]=s;else delete D.wk[slot]}
-const wide=()=>matchMedia('(min-width:900px) and (min-height:600px) and (orientation:landscape)').matches;
-function drawWeak(to='wlist'){
-  $(to).replaceChildren(...parts().map(([k,n])=>{const g=D.wk[k],on=okS(g),c=weakCards(k).length,b=document.createElement('button'),s=document.createElement('small');
+function drawWeak(){
+  $('wlist').replaceChildren(...parts().map(([k,n])=>{const g=D.wk[k],on=okS(g),c=weakCards(k).length,b=document.createElement('button'),s=document.createElement('small');
     b.textContent=n;s.textContent=on?'이어서 하기 '+prog(g):c+'문제';b.append(s);b.disabled=!on&&!c;b.onclick=()=>playWeak(k);return b}));
 }
 function playWeak(k){if(okS(D.wk[k]))return resume(k);const w=weakCards(k).map(c=>c[0]);if(w.length)begin(away(chunks(w)),k)}
@@ -523,7 +508,7 @@ $('yes').onclick=()=>{$('ask').close();askYes()};$('no').onclick=()=>$('ask').cl
 $('resume').onclick=()=>resume(null);
 $('weak').onclick=()=>{drawWeak();show('weakpick')};
 $('quit').onclick=()=>{if(pend){clearTimeout(pend);pend=0;record(true);save()}
-  if(slot!==null&&!wide()){drawWeak();show('weakpick')}else home()};
+  if(slot!==null){drawWeak();show('weakpick')}else home()};
 for(const i of ['dhome','lback','wback'])$(i).onclick=home;
 $('tolist').onclick=()=>{kmsg('');drawList();show('list')};
 $('again').onclick=()=>begin(mix(Object.keys(last.wrongs)),slot);
@@ -716,8 +701,8 @@ $('kin').onclick=()=>$('kfile').click();
 $('kfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   const o=parseJ(await f.text());if(!isObj(o)||o.app!=='hs1'||!Array.isArray(o.docs))return kmsg('이 앱에서 보관한 기록 파일이 아니에요.');
   joinY(o.docs);drawList();soonY();kmsg(localOk?'기록을 불러왔어요.':'기록을 저장하지 못했어요.')};
-$('nhome').onclick=home;$('nlist').onclick=()=>$('tolist').click();
-const VER='1f201145';let newV='';
+
+const VER='6b2d3ce6';let newV='';
 async function freshV(){
   if(!newV){if(Date.now()-freshV.t<2e4)return;freshV.t=Date.now();try{const r=await fetch('v.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{8}$/.test(v)||v===VER)return;newV=v}catch(e){return}}
   if(['study','done'].includes(view)||document.querySelector('dialog[open]')||LS.get('hs1.v')===newV+Math.floor(Date.now()/6e5))return;
